@@ -64,7 +64,6 @@
 
             <form method="POST" action="{{ route('login') }}" class="auth-form">
                 @csrf
-
                 <div class="form-group">
                     <label for="login">Логін або email</label>
 
@@ -82,7 +81,7 @@
                         >
                     </div>
                     @error('login')
-                    <span class="field-error">{{ $message }}</span>
+                        <span class="field-error">{{ $message }}</span>
                     @enderror
                 </div>
 

@@ -1,14 +1,36 @@
 <header class="topbar">
     <div class="topbar-left">
-        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Відкрити меню"><i data-lucide="menu"></i></button>
-        <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong>@yield('page', 'Dashboard')</strong></div>
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Відкрити меню">
+            <i data-lucide="menu"></i>
+        </button>
+        <div class="breadcrumb">
+            <span>
+                Workspace
+            </span>
+            <i data-lucide="chevron-right"></i>
+            <strong>
+                @yield('page', 'Dashboard')
+            </strong>
+        </div>
     </div>
     <div class="topbar-actions">
-        <label class="search-box"><i data-lucide="search"></i><input type="search" placeholder="Пошук..." aria-label="Пошук"><kbd>⌘ K</kbd></label>
+        <label class="search-box">
+            <i data-lucide="search"></i>
+            <input type="search" placeholder="Пошук..." aria-label="Пошук">
+            <kbd>
+                ⌘ K
+            </kbd>
+        </label>
         <div class="theme-control" aria-label="Вибір теми">
-            <button class="theme-option" data-theme-choice="light" title="Світла тема"><i data-lucide="sun"></i></button>
-            <button class="theme-option" data-theme-choice="dark" title="Темна тема"><i data-lucide="moon"></i></button>
-            <button class="theme-option" data-theme-choice="system" title="Системна тема"><i data-lucide="monitor"></i></button>
+            <button class="theme-option" data-theme-choice="light" title="Світла тема">
+                <i data-lucide="sun"></i>
+            </button>
+            <button class="theme-option" data-theme-choice="dark" title="Темна тема">
+                <i data-lucide="moon"></i>
+            </button>
+            <button class="theme-option" data-theme-choice="system" title="Системна тема">
+                <i data-lucide="monitor"></i>
+            </button>
         </div>
         <div class="notification-wrap">
             <button class="icon-button notification-button"

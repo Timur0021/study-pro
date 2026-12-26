@@ -29,7 +29,14 @@
         <main class="page-content">
             @yield('content')
         </main>
-        <footer class="footer"><span>© {{ date('Y') }} {{ config('app.name', 'Admin Panel') }}</span><span>Made for better workflows</span></footer>
+        <footer class="footer">
+            <span>
+                © {{ date('Y') }} {{ config('app.name', 'Admin Panel') }}
+            </span>
+            <span>
+                Made for better workflows
+            </span>
+        </footer>
     </div>
 </div>
 <script src="{{ asset('js/admin.js') }}" defer></script>

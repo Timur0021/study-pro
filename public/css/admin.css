@@ -419,10 +419,11 @@ button {
 
 .page-content {
     width: 100%;
-    max-width: 1500px;
+    max-width: 2000px;
     margin: 0 auto;
-    padding: 34px 38px 26px;
+    padding: 30px 32px 26px;
     flex: 1;
+    min-width: 0;
 }
 
 .page-heading {
@@ -1190,6 +1191,41 @@ button {
     height: 16px;
 }
 
+.users-panel {
+    width: 100%;
+    max-width: none;
+}
+
+.empty-icon {
+    width: 64px;
+    height: 64px;
+}
+
+.empty-icon i {
+    width: 30px;
+    height: 30px;
+}
+
+.users-panel .table-search input {
+    font-size: 15px;
+}
+
+.users-panel .table-search input::placeholder {
+    font-size: 15px;
+}
+
+.users-panel .table-toolbar .button {
+    height: 48px;
+    padding: 0 18px;
+    gap: 10px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+
+.users-panel .table-toolbar .button svg {
+    width: 19px;
+    height: 19px;
+}
 /* Responsive */
 
 @media (max-width: 1100px) {
