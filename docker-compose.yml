@@ -1,0 +1,59 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+
+        container_name: study-pro-app
+
+        working_dir: /var/www/html
+
+        volumes:
+            - .:/var/www/html
+
+        ports:
+            - "8000:8000"
+
+        depends_on:
+            mysql:
+                condition: service_healthy
+
+    mysql:
+        image: mysql:8.4
+
+        container_name: study-pro-mysql
+
+        environment:
+            MYSQL_DATABASE: study_pro
+            MYSQL_ROOT_PASSWORD: root
+
+        ports:
+            - "3309:3306"
+
+        volumes:
+            - mysql_data:/var/lib/mysql
+
+        healthcheck:
+            test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+
+    phpmyadmin:
+        image: phpmyadmin/phpmyadmin:latest
+
+        container_name: study-pro-phpmyadmin
+
+        depends_on:
+            - mysql
+
+        environment:
+            PMA_HOST: mysql
+            PMA_PORT: 3306
+            MYSQL_ROOT_PASSWORD: root
+
+        ports:
+            - "8081:80"
+
+volumes:
+    mysql_data:
