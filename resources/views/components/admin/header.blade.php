@@ -148,14 +148,7 @@
 
                 <div class="profile-dropdown-divider"></div>
 
-{{--                <form method="POST" action="{{ route('logout') }}">--}}
-{{--                    @csrf--}}
-{{--                    <button type="submit" class="profile-dropdown-item profile-logout">--}}
-{{--                        <i data-lucide="log-out"></i>--}}
-{{--                        <span>Вийти із системи</span>--}}
-{{--                    </button>--}}
-{{--                </form>--}}
-                <form method="POST" action="#">
+                <form method="POST" action="{{ route('admin.logout') }}">
                     @csrf
                     <button type="submit" class="profile-dropdown-item profile-logout">
                         <i data-lucide="log-out"></i>

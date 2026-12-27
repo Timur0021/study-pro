@@ -28,7 +28,7 @@
                 New
             </span>
         </a>
-        <a href="{{ route('admin.team.index') }}" class="nav-link {{ request()->routeIs('admin.team.*') ? 'active' : '' }}">
+        <a href="{{ route('admin.users.index') }}" class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
             <i data-lucide="users"></i>
             <span>
                 Користувачі
@@ -51,6 +51,20 @@
             <span>
                 Продукти
             </span>
+        </a>
+    </nav>
+
+    <div class="nav-label nav-label-spaced">ADMINISTRATION</div>
+    <nav class="nav-list">
+        <a href="{{ route('admin.team.index') }}"
+           class="nav-link {{ request()->routeIs('admin.team.*') ? 'active' : '' }}">
+            <i data-lucide="users-round"></i>
+            <span>Адміністратори</span>
+        </a>
+
+        <a href="#" class="nav-link">
+            <i data-lucide="shield-check"></i>
+            <span>Ролі та дозволи</span>
         </a>
     </nav>
 

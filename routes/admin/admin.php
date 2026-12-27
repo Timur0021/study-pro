@@ -10,4 +10,5 @@ Route::prefix('admin')
     ->group(function () {
         require __DIR__ . '/sections/dashboard.php';
         require __DIR__ . '/sections/team.php';
+        require __DIR__ . '/sections/users.php';
     });

@@ -38,6 +38,8 @@ class LoginController extends Controller
 
             Auth::guard('admin')->login($admin);
 
+            $request->session()->regenerate();
+
             return redirect()->route('admin.index');
         } catch (Throwable $exception) {
             return back()->withErrors([
