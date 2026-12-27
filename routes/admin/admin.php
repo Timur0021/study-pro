@@ -6,6 +6,7 @@ require __DIR__ . '/sections/auth.php';
 
 Route::prefix('admin')
     ->name('admin.')
+    ->middleware('auth:admin')
     ->group(function () {
         require __DIR__ . '/sections/dashboard.php';
         require __DIR__ . '/sections/team.php';
