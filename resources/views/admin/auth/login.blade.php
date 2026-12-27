@@ -62,7 +62,7 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('login') }}" class="auth-form">
+            <form method="POST" action="{{ route('login.post') }}" class="auth-form">
                 @csrf
                 <div class="form-group">
                     <label for="login">Логін або email</label>
@@ -80,6 +80,7 @@
                             autofocus
                         >
                     </div>
+
                     @error('login')
                         <span class="field-error">{{ $message }}</span>
                     @enderror
@@ -90,7 +91,6 @@
                         <label for="password">Пароль</label>
 {{--                        <a href="{{ route('password.request') }}">Забули пароль?</a>--}}
                         <a href="#">Забули пароль?</a>
-
                     </div>
 
                     <div class="input-wrapper">

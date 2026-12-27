@@ -111,6 +111,58 @@
                 </a>
             </div>
         </div>
-        <div class="avatar avatar-violet top-avatar">TS</div>
+{{--        <div class="avatar avatar-violet top-avatar">TS</div>--}}
+        <div class="profile-menu" id="profileMenu">
+            <button class="profile-trigger" id="profileToggle" type="button"
+                    aria-label="Меню профілю" aria-expanded="false">
+                <div class="avatar avatar-violet top-avatar">TS</div>
+                <i data-lucide="chevron-down" class="profile-chevron"></i>
+            </button>
+
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-dropdown-header">
+                    <div class="avatar avatar-violet profile-large">TS</div>
+                    <div class="profile-dropdown-info">
+                        <strong>{{ auth()->user()->name ?? 'Адміністратор' }}</strong>
+                        <span>{{ auth()->user()->email ?? 'admin@example.com' }}</span>
+                        <small>Адміністратор</small>
+                    </div>
+                </div>
+
+                <div class="profile-dropdown-divider"></div>
+
+                <a href="{{ url('/admin/profile') }}" class="profile-dropdown-item">
+                    <i data-lucide="user-round"></i>
+                    <span>Мій профіль</span>
+                </a>
+
+                <a href="{{ url('/admin/settings') }}" class="profile-dropdown-item">
+                    <i data-lucide="settings"></i>
+                    <span>Налаштування</span>
+                </a>
+
+                <a href="{{ url('/admin/security') }}" class="profile-dropdown-item">
+                    <i data-lucide="shield-check"></i>
+                    <span>Безпека</span>
+                </a>
+
+                <div class="profile-dropdown-divider"></div>
+
+{{--                <form method="POST" action="{{ route('logout') }}">--}}
+{{--                    @csrf--}}
+{{--                    <button type="submit" class="profile-dropdown-item profile-logout">--}}
+{{--                        <i data-lucide="log-out"></i>--}}
+{{--                        <span>Вийти із системи</span>--}}
+{{--                    </button>--}}
+{{--                </form>--}}
+                <form method="POST" action="#">
+                    @csrf
+                    <button type="submit" class="profile-dropdown-item profile-logout">
+                        <i data-lucide="log-out"></i>
+                        <span>Вийти із системи</span>
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
 </header>

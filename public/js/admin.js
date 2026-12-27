@@ -97,7 +97,7 @@
         }
     });
 
-// Mark individual notification as read
+    // Mark individual notification as read
 
     notificationItems.querySelectorAll('.notification-item').forEach(item => {
         item.addEventListener('click', () => {
@@ -106,7 +106,7 @@
         });
     });
 
-// Mark all as read
+    // Mark all as read
 
     document.getElementById('markAllRead').addEventListener('click', () => {
         notificationItems.querySelectorAll('.notification-item').forEach(item => {
@@ -116,7 +116,7 @@
         updateNotificationCount();
     });
 
-// Close dropdown when clicking outside
+    // Close dropdown when clicking outside
 
     document.addEventListener('click', (event) => {
         if (
@@ -131,4 +131,31 @@
     });
 
     updateNotificationCount();
+
+    // Profile dropdown
+
+    const profileMenu = document.getElementById('profileMenu');
+    const profileToggle = document.getElementById('profileToggle');
+
+    if (profileMenu && profileToggle) {
+        profileToggle.addEventListener('click', () => {
+            const isOpen = profileMenu.classList.toggle('open');
+
+            profileToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!profileMenu.contains(event.target)) {
+                profileMenu.classList.remove('open');
+                profileToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                profileMenu.classList.remove('open');
+                profileToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+    }
 })();
