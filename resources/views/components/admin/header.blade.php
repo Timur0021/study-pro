@@ -111,7 +111,6 @@
                 </a>
             </div>
         </div>
-{{--        <div class="avatar avatar-violet top-avatar">TS</div>--}}
         <div class="profile-menu" id="profileMenu">
             <button class="profile-trigger" id="profileToggle" type="button"
                     aria-label="Меню профілю" aria-expanded="false">
