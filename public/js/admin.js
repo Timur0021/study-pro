@@ -158,4 +158,59 @@
             }
         });
     }
+
+
+    document.addEventListener('click', function (e) {
+        const trigger = e.target.closest('.action-trigger');
+        const currentDropdown = trigger?.closest('.action-dropdown');
+
+        document.querySelectorAll('.action-dropdown.open').forEach(dropdown => {
+            if (dropdown !== currentDropdown) {
+                dropdown.classList.remove('open');
+                dropdown.querySelector('.action-trigger')
+                    ?.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        if (currentDropdown) {
+            const isOpen = currentDropdown.classList.toggle('open');
+
+            trigger.setAttribute('aria-expanded', String(isOpen));
+            return;
+        }
+
+        document.querySelectorAll('.action-dropdown.open').forEach(dropdown => {
+            dropdown.classList.remove('open');
+            dropdown.querySelector('.action-trigger')
+                ?.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.action-dropdown.open').forEach(dropdown => {
+                dropdown.classList.remove('open');
+                dropdown.querySelector('.action-trigger')
+                    ?.setAttribute('aria-expanded', 'false');
+            });
+        }
+    });
+
+    document.querySelectorAll('.password-toggle').forEach(button => {
+        button.addEventListener('click', function () {
+            const input = document.getElementById(this.dataset.target);
+            const icon = this.querySelector('i');
+
+            input.type = input.type === 'password' ? 'text' : 'password';
+
+            icon.setAttribute(
+                'data-lucide',
+                input.type === 'password' ? 'eye' : 'eye-off'
+            );
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    });
 })();

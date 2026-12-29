@@ -4,15 +4,9 @@
 
 @section('content')
 <div class="page-heading"><div>
-        <div class="eyebrow">
-            WORKSPACE
-        </div>
-        <h1>
-            Користувачі
-        </h1>
-        <p>
-            Керуй користувачами та їхнім доступом до системи.
-        </p>
+        <div class="eyebrow">WORKSPACE</div>
+        <h1>Користувачі</h1>
+        <p>Керуй користувачами та їхнім доступом до системи.</p>
     </div>
     <button class="button button-primary" type="button">
         <i data-lucide="user-plus"></i>
@@ -34,12 +28,8 @@
         <span class="empty-icon">
             <i data-lucide="users"></i>
         </span>
-        <h2>
-            Підключи дані користувачів
-        </h2>
-        <p>
-            Тут можна вивести список із твоєї Laravel-моделі User.
-        </p>
+        <h2>Підключи дані користувачів</h2>
+        <p>Тут можна вивести список із твоєї Laravel-моделі User.</p>
     </div>
 </div>
 @endsection
