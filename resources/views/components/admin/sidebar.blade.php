@@ -62,7 +62,8 @@
             <span>Адміністратори</span>
         </a>
 
-        <a href="#" class="nav-link">
+        <a href="{{ route('admin.roles.index') }}"
+           class="nav-link {{ request()->routeIs('admin.roles.*') ? 'active' : '' }}">
             <i data-lucide="shield-check"></i>
             <span>Ролі та дозволи</span>
         </a>

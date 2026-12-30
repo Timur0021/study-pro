@@ -1,4 +1,3 @@
-
 @extends('layouts.admin')
 @section('title', 'Адміністратори')
 @section('page', 'Адміністратори')
@@ -44,88 +43,88 @@
                 </thead>
 
                 <tbody>
-                @forelse($admins as $admin)
-                    <tr>
-                        <td>{{ $admin->id }}</td>
+                    @forelse($admins as $admin)
+                        <tr>
+                            <td>{{ $admin->id }}</td>
 
-                        <td>
-                            <div class="user-cell">
-                                <div class="avatar avatar-violet">
-                                    {{ mb_strtoupper(mb_substr($admin->name, 0, 2)) }}
-                                </div>
-                                <strong>{{ $admin->name }}</strong>
-                            </div>
-                        </td>
-
-                        <td>
-                            <div class="user-cell">
-                                <div class="avatar avatar-violet">
-                                    {{ mb_strtoupper(mb_substr($admin->last_name, 0, 2)) }}
-                                </div>
-                                <strong>{{ $admin->last_name }}</strong>
-                            </div>
-                        </td>
-
-                        <td>{{ $admin->email }}</td>
-
-                        <td>{{ $admin->created_at?->format('d.m.Y') }}</td>
-
-                        <td>
-                            <div class="action-dropdown">
-                                <button
-                                    class="icon-button subtle action-trigger"
-                                    type="button"
-                                    aria-label="Дії адміністратора"
-                                    aria-expanded="false"
-                                >
-                                    <i data-lucide="ellipsis"></i>
-                                </button>
-
-                                <div class="action-menu">
-                                    <div class="action-menu-header">
-                                        <span>Керування</span>
-                                        <small>#{{ $admin->id }}</small>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar avatar-violet">
+                                        {{ mb_strtoupper(mb_substr($admin->name, 0, 2)) }}
                                     </div>
-
-                                    <a href="#"
-                                       class="action-item">
-                                        <i data-lucide="eye"></i>
-                                        <span>Переглянути</span>
-                                    </a>
-
-                                    <a href="#"
-                                       class="action-item">
-                                        <i data-lucide="pencil"></i>
-                                        <span>Редагувати</span>
-                                    </a>
-
-                                    <div class="action-divider"></div>
-
-                                    <button
-                                        type="button"
-                                        class="action-item action-danger"
-                                        onclick="if(confirm('Ви впевнені, що хочете видалити адміністратора?')) { alert('Потрібно підключити маршрут видалення.'); }"
-                                    >
-                                        <i data-lucide="trash-2"></i>
-                                        <span>Видалити</span>
-                                    </button>
+                                    <strong>{{ $admin->name }}</strong>
                                 </div>
-                            </div>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6">
-                            <div class="empty-state">
-                                    <span class="empty-icon">
-                                        <i data-lucide="users-round"></i>
-                                    </span>
-                                <h2>Адміністраторів поки немає</h2>
-                                <p>Додай першого адміністратора до системи.</p>
-                            </div>
-                        </td>
-                    </tr>
-                @endforelse
+                            </td>
+
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar avatar-violet">
+                                        {{ mb_strtoupper(mb_substr($admin->last_name, 0, 2)) }}
+                                    </div>
+                                    <strong>{{ $admin->last_name }}</strong>
+                                </div>
+                            </td>
+
+                            <td>{{ $admin->email }}</td>
+
+                            <td>{{ $admin->created_at?->timezone('Europe/Kyiv')->format('d.m.Y') }}</td>
+
+                            <td>
+                                <div class="action-dropdown">
+                                    <button
+                                        class="icon-button subtle action-trigger"
+                                        type="button"
+                                        aria-label="Дії адміністратора"
+                                        aria-expanded="false"
+                                    >
+                                        <i data-lucide="ellipsis"></i>
+                                    </button>
+
+                                    <div class="action-menu">
+                                        <div class="action-menu-header">
+                                            <span>Керування</span>
+                                            <small>#{{ $admin->id }}</small>
+                                        </div>
+
+                                        <a href="#"
+                                           class="action-item">
+                                            <i data-lucide="eye"></i>
+                                            <span>Переглянути</span>
+                                        </a>
+
+                                        <a href="#"
+                                           class="action-item">
+                                            <i data-lucide="pencil"></i>
+                                            <span>Редагувати</span>
+                                        </a>
+
+                                        <div class="action-divider"></div>
+
+                                        <button
+                                            type="button"
+                                            class="action-item action-danger"
+                                            onclick="if(confirm('Ви впевнені, що хочете видалити адміністратора?')) { alert('Потрібно підключити маршрут видалення.'); }"
+                                        >
+                                            <i data-lucide="trash-2"></i>
+                                            <span>Видалити</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty-state">
+                                        <span class="empty-icon">
+                                            <i data-lucide="users-round"></i>
+                                        </span>
+                                    <h2>Адміністраторів поки немає</h2>
+                                    <p>Додай першого адміністратора до системи.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>

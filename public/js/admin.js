@@ -213,4 +213,58 @@
             }
         });
     });
+
+    // Delete confirmation modal
+    let deleteForm = null;
+
+    const deleteModal = document.getElementById('deleteModal');
+
+    document.addEventListener('click', function (event) {
+        const target = event.target;
+
+        if (!(target instanceof Element)) return;
+
+        const trigger = target.closest('[data-delete-trigger]');
+
+        if (trigger && deleteModal) {
+            deleteForm = trigger.closest('form');
+
+            deleteModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+
+            return;
+        }
+
+        if (target === deleteModal || target.closest('[data-delete-cancel]')) {
+            closeDeleteModal();
+        }
+
+        if (target.closest('[data-delete-confirm]')) {
+            confirmDelete();
+        }
+    });
+
+    function closeDeleteModal() {
+        if (!deleteModal) return;
+
+        deleteModal.classList.remove('active');
+        document.body.style.overflow = '';
+        deleteForm = null;
+    }
+
+    function confirmDelete() {
+        if (!deleteForm) return;
+
+        deleteForm.submit();
+    }
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && deleteModal?.classList.contains('active')) {
+            closeDeleteModal();
+        }
+    });
 })();

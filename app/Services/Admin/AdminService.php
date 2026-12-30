@@ -10,4 +10,9 @@ class AdminService
     {
         return Admin::find($id);
     }
+
+//    public function storeAdmin()
+//    {
+//
+//    }
 }
