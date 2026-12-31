@@ -267,4 +267,48 @@
             closeDeleteModal();
         }
     });
+
+    const successModal = document.getElementById('successModal');
+
+    if (successModal) {
+        successModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+
+        document.querySelector('[data-success-close]')?.addEventListener('click', () => {
+            successModal.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+    }
+
+    // Permissions selection
+
+    document.querySelectorAll('.permission-card').forEach(card => {
+        const selectAll = card.querySelector('.permission-select-all');
+        const checkboxes = card.querySelectorAll('.permission-checkbox');
+
+        function updateSelectAll() {
+            const checked = [...checkboxes].filter(checkbox => checkbox.checked).length;
+
+            selectAll.checked = checked === checkboxes.length;
+            selectAll.indeterminate = checked > 0 && checked < checkboxes.length;
+        }
+
+        selectAll.addEventListener('change', () => {
+            checkboxes.forEach(checkbox => {
+                checkbox.checked = selectAll.checked;
+            });
+
+            updateSelectAll();
+        });
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateSelectAll);
+        });
+
+        updateSelectAll();
+    });
 })();

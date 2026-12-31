@@ -79,36 +79,15 @@
                                     >
                                         <i data-lucide="ellipsis"></i>
                                     </button>
+                                    <x-admin.actions.menu :id="$admin->id">
+                                        <x-admin.actions.view href="#" />
 
-                                    <div class="action-menu">
-                                        <div class="action-menu-header">
-                                            <span>Керування</span>
-                                            <small>#{{ $admin->id }}</small>
-                                        </div>
-
-                                        <a href="#"
-                                           class="action-item">
-                                            <i data-lucide="eye"></i>
-                                            <span>Переглянути</span>
-                                        </a>
-
-                                        <a href="#"
-                                           class="action-item">
-                                            <i data-lucide="pencil"></i>
-                                            <span>Редагувати</span>
-                                        </a>
+                                        <x-admin.actions.edit href="#" />
 
                                         <div class="action-divider"></div>
 
-                                        <button
-                                            type="button"
-                                            class="action-item action-danger"
-                                            onclick="if(confirm('Ви впевнені, що хочете видалити адміністратора?')) { alert('Потрібно підключити маршрут видалення.'); }"
-                                        >
-                                            <i data-lucide="trash-2"></i>
-                                            <span>Видалити</span>
-                                        </button>
-                                    </div>
+                                        <x-admin.actions.delete action="#" />
+                                    </x-admin.actions.menu>
                                 </div>
                             </td>
                         </tr>

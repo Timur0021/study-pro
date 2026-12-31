@@ -10,10 +10,23 @@
             <p>Керуй ролями та їхнім доступом до системи.</p>
         </div>
 
-        <a href="{{ route('admin.roles.create') }}" class="button button-primary">
-            <i data-lucide="shield-plus"></i>
-            Додати роль
-        </a>
+        <div class="heading-actions">
+            <form action="{{ route('admin.roles.permissions.sync') }}" method="POST">
+                @csrf
+
+                <button type="submit" class="button button-sync">
+                    <i data-lucide="refresh-cw"></i>
+                    Синхронізувати дозволи
+                </button>
+            </form>
+
+            <x-admin.actions.create
+                :route="route('admin.roles.create')"
+                icon="shield-plus"
+            >
+                Додати роль
+            </x-admin.actions.create>
+        </div>
     </div>
 
     <div class="panel users-panel">
@@ -63,44 +76,26 @@
                                     <i data-lucide="ellipsis"></i>
                                 </button>
 
-                                <div class="action-menu">
-                                    <div class="action-menu-header">
-                                        <span>Керування</span>
-                                        <small>{{ $role->id }}</small>
-                                    </div>
+                                <x-admin.actions.menu :id="$role->id">
 
-                                    {{--                                        <a href="#"--}}
-                                    {{--                                           class="action-item">--}}
-                                    {{--                                            <i data-lucide="eye"></i>--}}
-                                    {{--                                            <span>Переглянути</span>--}}
-                                    {{--                                        </a>--}}
+                                    <x-admin.actions.edit
+                                        :href="route('admin.roles.edit', $role->id)"
+                                    />
 
-                                    <a href="{{ route('admin.roles.edit', $role->id) }}"
-                                       class="action-item">
-                                        <i data-lucide="pencil"></i>
-                                        <span>Редагувати</span>
+                                    <a
+                                        href="{{ route('admin.roles.permissions', $role->id) }}"
+                                        class="action-item"
+                                    >
+                                        <i data-lucide="shield-check"></i>
+                                        <span>Керування дозволами</span>
                                     </a>
 
                                     <div class="action-divider"></div>
 
-                                    <form
-                                        action="{{ route('admin.roles.delete', $role->id) }}"
-                                        method="POST"
-                                        class="delete-form"
-                                    >
-                                        @csrf
-                                        @method('DELETE')
+                                    <x-admin.actions.delete
+                                        :action="route('admin.roles.delete', $role->id)"/>
 
-                                        <button
-                                            type="button"
-                                            class="action-item action-danger"
-                                            data-delete-trigger
-                                        >
-                                            <i data-lucide="trash-2"></i>
-                                            <span>Видалити</span>
-                                        </button>
-                                    </form>
-                                </div>
+                                </x-admin.actions.menu>
                             </div>
                         </td>
                     </tr>
@@ -108,9 +103,9 @@
                     <tr>
                         <td colspan="6">
                             <div class="empty-state">
-                                            <span class="empty-icon">
-                                                <i data-lucide="users-round"></i>
-                                            </span>
+                                <span class="empty-icon">
+                                    <i data-lucide="users-round"></i>
+                                </span>
                                 <h2>Ролей поки немає</h2>
                                 <p>Додай першу роль до системи.</p>
                             </div>
@@ -121,30 +116,8 @@
             </table>
         </div>
     </div>
-    <div class="modal-overlay" id="deleteModal">
-        <div class="modal-card">
-            <div class="modal-icon">
-                <i data-lucide="alert-triangle"></i>
-            </div>
-
-            <h2>Підтвердження видалення</h2>
-
-            <p>
-                Ви впевнені, що хочете видалити цю роль?
-                <br>
-                <strong>Цю дію неможливо буде скасувати.</strong>
-            </p>
-
-            <div class="modal-actions">
-                <button type="button" class="button button-secondary" data-delete-cancel>
-                    Скасувати
-                </button>
-
-                <button type="button" class="button button-danger" data-delete-confirm>
-                    <i data-lucide="trash-2"></i>
-                    Видалити
-                </button>
-            </div>
-        </div>
-    </div>
+    <x-admin.actions.delete-modal
+        message="Ви впевнені, що хочете видалити цю роль?"
+    />
+    <x-admin.actions.success-modal />
 @endsection
