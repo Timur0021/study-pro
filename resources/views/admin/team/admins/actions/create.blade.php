@@ -115,8 +115,6 @@
                                 </option>
                             @endforeach
                         </select>
-
-                        <i data-lucide="chevron-down" class="select-arrow"></i>
                     </div>
 
                     @error('role')
