@@ -72,7 +72,7 @@
                     @enderror
                 </div>
 
-                <div class="form-group full-width">
+                <div class="form-group">
                     <label for="email">Email <span>*</span></label>
                     <div class="form-input-wrapper">
                         <i data-lucide="mail"></i>
@@ -87,6 +87,39 @@
                         >
                     </div>
                     @error('email')
+                        <small class="form-error">{{ $message }}</small>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Роль <span>*</span></label>
+                    <div class="form-input-wrapper">
+                        <i data-lucide="shield-check"></i>
+
+                        <select
+                            id="role"
+                            name="role"
+                            class="@error('role') is-invalid @enderror"
+                            required
+                        >
+                            <option value="" disabled {{ old('role') ? '' : 'selected' }}>
+                                Оберіть роль адміністратора
+                            </option>
+
+                            @foreach($roles as $role)
+                                <option
+                                    value="{{ $role->name }}"
+                                    {{ old('role') === $role->name ? 'selected' : '' }}
+                                >
+                                    {{ $role->name }}
+                                </option>
+                            @endforeach
+                        </select>
+
+                        <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+
+                    @error('role')
                         <small class="form-error">{{ $message }}</small>
                     @enderror
                 </div>

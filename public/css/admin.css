@@ -2045,6 +2045,45 @@ button {
     color: var(--muted);
     font-size: 13px;
 }
+
+.form-input-wrapper select {
+    width: 100%;
+    height: 100%;
+    min-height: 48px;
+    padding: 0 42px 0 42px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.form-input-wrapper select:invalid {
+    color: var(--text-muted);
+}
+
+.form-input-wrapper select option {
+    background: var(--panel-bg);
+    color: var(--text-primary);
+}
+
+.form-input-wrapper .select-arrow {
+    position: absolute;
+    right: 14px;
+    left: auto;
+    pointer-events: none;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+}
+
+.form-input-wrapper:focus-within .select-arrow {
+    transform: rotate(180deg);
+}
 /* Responsive */
 @media (max-width: 480px) {
     .modal-card {
